@@ -54,7 +54,7 @@
 
     .flower {
       font-size: 35px;
-      color: 619DC6s;
+      color: #619DC6;
     }
 
     .flower-one {
@@ -124,6 +124,216 @@
       justify-content: center;
       align-items: center;
       padding: 50px 20px;
+    }
+
+    /* Gate Cards (Steps 1 - 3) */
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 40px 32px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid #f2dce5;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(174, 128, 148, 0.16);
+      text-align: center;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e7c9d6;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .step-dot.active {
+      background: var(--lavender-dark);
+      transform: scale(1.25);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+    }
+
+    .gate-card h2 {
+      font-size: 28px;
+      font-weight: 500;
+      color: #b77c98;
+      margin-bottom: 12px;
+    }
+
+    .lock-question {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #806b75;
+      margin-bottom: 22px;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #e7c9d6;
+      border-radius: 10px;
+      background: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: var(--pink-dark);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lock-input:focus {
+      border-color: var(--lavender-dark);
+      box-shadow: 0 0 0 3px rgba(169, 146, 208, 0.2);
+    }
+
+    .lock-button {
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #c9b6e8, #a992d0);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lock-button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .lock-error {
+      min-height: 20px;
+      margin-top: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #c25975;
+    }
+
+    .shake {
+      animation: shakeAnim 0.35s ease;
+    }
+
+    @keyframes shakeAnim {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-7px);
+      }
+
+      75% {
+        transform: translateX(7px);
+      }
+    }
+
+    /* Step 3: Fingerprint Scanner */
+    .fingerprint-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .fingerprint-pad {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px dashed #d5c2f0;
+      background: #fff8fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fingerprint-pad.scanning {
+      transform: scale(1.05);
+      border-style: solid;
+      border-color: var(--lavender-dark);
+      box-shadow: 0 0 0 8px rgba(169, 146, 208, 0.18);
+    }
+
+    .fingerprint-progress-ring {
+      position: absolute;
+      inset: -6px;
+      width: 124px;
+      height: 124px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .fingerprint-ring-bg {
+      fill: none;
+      stroke: #f0dce5;
+      stroke-width: 4;
+    }
+
+    .fingerprint-ring-fill {
+      fill: none;
+      stroke: var(--lavender-dark);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 352;
+      stroke-dashoffset: 352;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .fingerprint-icon {
+      width: 58px;
+      height: 58px;
+      stroke: #9d7ec9;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fingerprint-status {
+      margin-top: 18px;
+      min-height: 22px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     /* Gift Screen */
@@ -500,7 +710,7 @@
     }
 
     .letter-signature h4 {
-    margin-top: 15px;
+      margin-top: 15px;
     }
 
     .letter-footer {
@@ -527,6 +737,10 @@
     @media (max-width: 600px) {
       .container {
         padding: 35px 18px;
+      }
+
+      .gate-card {
+        padding: 32px 22px;
       }
 
       .eyebrow {
@@ -600,8 +814,83 @@
   </div>
 
   <main class="container">
+    <!-- STEP 1: Enter Name Gate -->
+    <section class="gate-card" id="nameScreen">
+      <div class="step-dots" aria-hidden="true">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+      <div class="lock-badge">✦ Step 1 of 3 ✦</div>
+      <h2>Enter Your Name</h2>
+      <label for="nameInput" class="lock-question">
+        Para kanino ang regalong ito? Ilagay ang pangalan mo para makapasok.
+      </label>
+
+      <form class="lock-form" id="nameForm">
+        <input type="text" id="nameInput" class="lock-input" placeholder="Enter Name..." autocomplete="off" required>
+        <button type="submit" class="lock-button">Continue</button>
+      </form>
+
+      <p class="lock-error" id="nameError" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- STEP 2: 2019 Regional Convention Theme Question -->
+    <section class="gate-card hidden" id="themeScreen">
+      <div class="step-dots" aria-hidden="true">
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+      </div>
+      <div class="lock-badge">✦ Step 2 of 3 ✦</div>
+      <h2 id="themeGreeting">Convention Theme</h2>
+      <label for="passcodeInput" class="lock-question">
+        Ano ang tema ng 2019 Regional Convention?
+      </label>
+
+      <form class="lock-form" id="lockForm">
+        <input type="text" id="passcodeInput" class="lock-input" placeholder="Ilagay ang tema rito..."
+          autocomplete="off" required>
+        <button type="submit" class="lock-button">Submit Theme</button>
+      </form>
+
+      <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- STEP 3: Fingerprint Scanner -->
+    <section class="gate-card hidden" id="fingerprintScreen">
+      <div class="step-dots" aria-hidden="true">
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+      </div>
+      <div class="lock-badge">✦ Step 3 of 3 ✦</div>
+      <h2>Fingerprint Scan</h2>
+      <p class="lock-question" id="fingerprintPrompt">
+        Pindutin nang matagal ang fingerprint para buksan ang regalo.
+      </p>
+
+      <div class="fingerprint-wrap">
+        <button type="button" class="fingerprint-pad" id="fingerprintPad"
+          aria-label="Press and hold fingerprint to unlock gift">
+          <svg class="fingerprint-progress-ring" viewBox="0 0 124 124" aria-hidden="true">
+            <circle class="fingerprint-ring-bg" cx="62" cy="62" r="56"></circle>
+            <circle class="fingerprint-ring-fill" id="fingerprintRingFill" cx="62" cy="62" r="56"></circle>
+          </svg>
+          <svg class="fingerprint-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 10a2 2 0 0 1 2 2c0 2.5-1 5.5-3 7.5"></path>
+            <path d="M9 12a3 3 0 0 1 6 0c0 3.2-1.2 6.8-3.8 9"></path>
+            <path d="M6.5 13.5a5.5 5.5 0 0 1 11 0c0 3.4-.8 6.4-2.3 8.5"></path>
+            <path d="M4.5 11a7.5 7.5 0 0 1 15 0"></path>
+            <path d="M7.5 7.5a6.5 6.5 0 0 1 9 0"></path>
+          </svg>
+        </button>
+        <p class="fingerprint-status" id="fingerprintStatus">Press &amp; hold...</p>
+      </div>
+    </section>
+
     <!-- Unwrap Gift Screen -->
-    <section class="gift-screen" id="giftScreen">
+    <section class="gift-screen hidden" id="giftScreen">
       <div class="eyebrow"><span>✦</span> A SPECIAL DAY TO CELEBRATE <span>✦</span></div>
       <h1>Happy 7th<br><span>Baptism Anniversary!</span></h1>
       <p class="subtitle">Someone special deserves a little reminder today.</p>
@@ -673,10 +962,10 @@
             continued dedication to Him.</p>
         </div>
 
-      <div class="letter-signature">
-        <h3><i>Your Best Friend</i>,</h3>
-        <h4>Arjay</h4>
-      </div>
+        <div class="letter-signature">
+          <h3><i>Your Best Friend</i>,</h3>
+          <h4>Arjay</h4>
+        </div>
 
         <div class="letter-footer">
           <span>✿</span>
@@ -688,13 +977,159 @@
   </main>
 
   <script>
+    // Step 1: Allowed Names
+    const ALLOWED_NAMES = [
+      "Krystel Joanna",
+      "Karel Cyra"
+    ];
+
+    // Step 2: Accepted 2019 Regional Convention Theme Answers
+    const ACCEPTED_THEMES = [
+      "ti ayat saan a pulos agpatingga",
+      "ti ayat saan a pulos agpatingga!",
+      "love never fails"
+    ];
+
+    const nameScreen = document.getElementById("nameScreen");
+    const nameForm = document.getElementById("nameForm");
+    const nameInput = document.getElementById("nameInput");
+    const nameError = document.getElementById("nameError");
+
+    const themeScreen = document.getElementById("themeScreen");
+    const themeGreeting = document.getElementById("themeGreeting");
+    const lockForm = document.getElementById("lockForm");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const lockError = document.getElementById("lockError");
+
+    const fingerprintScreen = document.getElementById("fingerprintScreen");
+    const fingerprintPrompt = document.getElementById("fingerprintPrompt");
+    const fingerprintPad = document.getElementById("fingerprintPad");
+    const fingerprintRingFill = document.getElementById("fingerprintRingFill");
+    const fingerprintStatus = document.getElementById("fingerprintStatus");
+
     const unwrapButton = document.getElementById("unwrapButton");
     const giftBox = document.getElementById("giftBox");
     const giftScreen = document.getElementById("giftScreen");
     const letterScreen = document.getElementById("letterScreen");
 
+    let visitorName = "";
+    let scanTimer = null;
+    let scanProgress = 0;
+    let scanCompleted = false;
     let isUnwrapped = false;
 
+    const RING_CIRCUMFERENCE = 352;
+    const SCAN_DURATION_MS = 1800;
+
+    function normalizeText(value) {
+      return value
+        .trim()
+        .toLowerCase()
+        .replace(/[!?.]+$/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    // STEP 1 HANDLER: Validate Name
+    nameForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const entered = normalizeText(nameInput.value);
+      const matchedName = ALLOWED_NAMES.find(
+        (name) => normalizeText(name) === entered
+      );
+
+      if (matchedName) {
+        visitorName = matchedName;
+        nameError.textContent = "";
+        themeGreeting.textContent = `Kumusta, ${visitorName}!`;
+        nameScreen.classList.add("hidden");
+        themeScreen.classList.remove("hidden");
+        passcodeInput.focus();
+      } else {
+        nameError.textContent = "Wala sa listahan ang pangalang iyan—subukan ulit.";
+        nameScreen.classList.remove("shake");
+        void nameScreen.offsetWidth;
+        nameScreen.classList.add("shake");
+        nameInput.focus();
+        nameInput.select();
+      }
+    });
+
+    // STEP 2 HANDLER: Validate 2019 Convention Theme
+    lockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const entered = normalizeText(passcodeInput.value);
+      const isCorrect = ACCEPTED_THEMES.some(
+        (ans) => normalizeText(ans) === entered
+      );
+
+      if (isCorrect) {
+        lockError.textContent = "";
+        fingerprintPrompt.textContent = `Pindutin nang matagal ang fingerprint para buksan ang regalo, ${visitorName}.`;
+        themeScreen.classList.add("hidden");
+        fingerprintScreen.classList.remove("hidden");
+      } else {
+        lockError.textContent = "Hindi pa tama ang tema—subukan ulit.";
+        themeScreen.classList.remove("shake");
+        void themeScreen.offsetWidth;
+        themeScreen.classList.add("shake");
+        passcodeInput.focus();
+        passcodeInput.select();
+      }
+    });
+
+    // STEP 3 HANDLER: Hold Fingerprint to Unlock Gift
+    function updateRing(progress) {
+      const clamped = Math.min(1, Math.max(0, progress));
+      const offset = RING_CIRCUMFERENCE * (1 - clamped);
+      fingerprintRingFill.style.strokeDashoffset = offset;
+    }
+
+    function startFingerprintScan(event) {
+      if (event) event.preventDefault();
+      if (scanCompleted) return;
+
+      clearInterval(scanTimer);
+      const startTime = Date.now() - scanProgress * SCAN_DURATION_MS;
+      fingerprintPad.classList.add("scanning");
+      fingerprintStatus.textContent = "Scanning fingerprint... huwag bitawan";
+
+      scanTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        scanProgress = Math.min(1, elapsed / SCAN_DURATION_MS);
+        updateRing(scanProgress);
+
+        if (scanProgress >= 1) {
+          clearInterval(scanTimer);
+          scanCompleted = true;
+          fingerprintStatus.textContent = "Verified! Binubuksan ang regalo...";
+
+          setTimeout(() => {
+            fingerprintScreen.classList.add("hidden");
+            giftScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 450);
+        }
+      }, 30);
+    }
+
+    function stopFingerprintScan() {
+      if (scanCompleted) return;
+      clearInterval(scanTimer);
+      scanProgress = 0;
+      updateRing(0);
+      fingerprintPad.classList.remove("scanning");
+      fingerprintStatus.textContent = "Binitiwan nang maaga—pindutin nang matagal ulit.";
+    }
+
+    fingerprintPad.addEventListener("mousedown", startFingerprintScan);
+    fingerprintPad.addEventListener("touchstart", startFingerprintScan, { passive: false });
+    window.addEventListener("mouseup", stopFingerprintScan);
+    window.addEventListener("touchend", stopFingerprintScan);
+    window.addEventListener("touchcancel", stopFingerprintScan);
+
+    // UNWRAP GIFT BOX
     unwrapButton.addEventListener("click", () => {
       if (isUnwrapped) return;
       isUnwrapped = true;
