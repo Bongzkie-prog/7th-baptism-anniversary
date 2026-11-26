@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a3d6f8">
+  <title>Happy 7th Baptism Anniversary ♡</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue-bg: #a3d6f8;
+      --pink-light: #ffe4ed;
+      --pink: #cac1e0;
+      --pink-dark: #3a2d32;
+      --lavender: #c9b6e8;
+      --lavender-dark: #a992d0;
+      --cream: #fffdf9;
+      --text: #795d6a;
+      --muted: #a98e9a;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, #8ac3ea 0, transparent 30%),
+        radial-gradient(circle at 85% 80%, #A6C8E2 0, transparent 30%),
+        var(--blue-bg);
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text);
+    }
+
+    /* Floating Background Decor */
+    .background-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flower,
+    .sparkle {
+      position: absolute;
+      opacity: 0.45;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .flower {
+      font-size: 35px;
+      color: 619DC6s;
+    }
+
+    .flower-one {
+      top: 12%;
+      left: 8%;
+    }
+
+    .flower-two {
+      top: 70%;
+      left: 5%;
+      animation-delay: 1s;
+    }
+
+    .flower-three {
+      top: 20%;
+      right: 8%;
+      animation-delay: 2s;
+    }
+
+    .flower-four {
+      bottom: 8%;
+      right: 10%;
+      animation-delay: 3s;
+    }
+
+    .sparkle {
+      font-size: 32px;
+      color: var(--lavender-dark);
+    }
+
+    .sparkle-one {
+      top: 35%;
+      left: 15%;
+    }
+
+    .sparkle-two {
+      top: 55%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+
+    .sparkle-three {
+      top: 85%;
+      left: 45%;
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(10deg);
+      }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    /* Gift Screen */
+    .gift-screen {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .eyebrow {
+      color: var(--pink-dark);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow span {
+      color: var(--lavender-dark);
+      margin: 0 5px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 54px);
+      line-height: 1.2;
+      font-weight: 500;
+      color: #b77c98;
+    }
+
+    h1 span {
+      color: var(--lavender-dark);
+      font-style: italic;
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Gift Box Button */
+    .gift-button {
+      display: block;
+      border: 0;
+      background: transparent;
+      margin: 65px auto 25px;
+      cursor: pointer;
+      padding: 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-button:focus-visible {
+      outline: 2px dashed var(--lavender-dark);
+      border-radius: 16px;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 190px;
+      height: 175px;
+      margin: auto;
+      transition: transform 0.3s ease;
+      animation: giftBounce 2s ease-in-out infinite;
+    }
+
+    .gift-button:hover .gift-box {
+      transform: scale(1.07);
+    }
+
+    @keyframes giftBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      width: 190px;
+      height: 125px;
+      background: linear-gradient(135deg, #A6C8E2, #619DC6);
+      border-radius: 8px 8px 12px 12px;
+      box-shadow: 0 18px 30px rgba(198, 135, 161, 0.22), inset -8px 0 15px rgba(222, 148, 177, 0.15);
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 100%;
+      background: var(--lavender);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .body-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 11px;
+      background: #bca6df;
+      z-index: 2;
+    }
+
+    .gift-heart {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 27px;
+      z-index: 3;
+      text-shadow: 0 2px 6px rgba(169, 146, 208, 0.5);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 30px;
+      left: -8px;
+      width: 206px;
+      height: 42px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #ffe7ef, #f4bdd2);
+      box-shadow: 0 5px 12px rgba(180, 117, 144, 0.2);
+      z-index: 5;
+    }
+
+    .lid-ribbon {
+      position: absolute;
+      height: 100%;
+      width: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--lavender);
+    }
+
+    .lid-bow {
+      position: absolute;
+      left: 50%;
+      top: -26px;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 35px;
+    }
+
+    .bow-left,
+    .bow-right {
+      position: absolute;
+      width: 34px;
+      height: 25px;
+      border: 9px solid var(--lavender-dark);
+      border-radius: 50% 50% 50% 10%;
+    }
+
+    .bow-left {
+      left: 0;
+      transform: rotate(25deg);
+    }
+
+    .bow-right {
+      right: 0;
+      transform: scaleX(-1) rotate(25deg);
+    }
+
+    .bow-center {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--lavender-dark);
+      border-radius: 50%;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+    }
+
+    .tap-text {
+      color: var(--pink-dark);
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .tap-icon {
+      color: var(--lavender-dark);
+      font-size: 17px;
+      margin: 0 7px;
+    }
+
+    .little-note {
+      margin-top: 12px;
+      color: #b49da7;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* Unwrap Animations */
+    .gift-box.opening {
+      animation: giftOpen 0.7s ease forwards;
+    }
+
+    .gift-box.opening .gift-lid {
+      animation: lidOpen 0.8s ease forwards;
+    }
+
+    .gift-screen.disappear {
+      animation: screenDisappear 0.8s ease forwards;
+    }
+
+    @keyframes giftOpen {
+      to {
+        transform: scale(0.8) translateY(30px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes lidOpen {
+      to {
+        transform: translate(-30px, -120px) rotate(-30deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes screenDisappear {
+      to {
+        opacity: 0;
+        transform: scale(0.94);
+        visibility: hidden;
+      }
+    }
+
+    /* Letter Screen */
+    .letter-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 720px;
+      animation: letterReveal 1.2s ease forwards;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes letterReveal {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-decoration {
+      font-size: 40px;
+      color: var(--pink-dark);
+      margin-bottom: -18px;
+      z-index: 2;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      padding: 48px 55px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid #f2dce5;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(174, 128, 148, 0.13);
+    }
+
+    .letter-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: var(--pink-dark);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 35px;
+    }
+
+    .letter-heart {
+      font-size: 18px;
+      color: var(--lavender-dark);
+    }
+
+    .letter-card h2 {
+      font-size: 32px;
+      font-weight: 500;
+      color: #bd839d;
+      margin-bottom: 25px;
+    }
+
+    .letter-content p {
+      color: #806b75;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    /* Photo Frame inside the Letter */
+    .letter-photo-wrapper {
+      margin: 30px auto;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #f2dce5;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(198, 135, 161, 0.14);
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .letter-photo-wrapper img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .letter-signature {
+      margin-top: 35px;
+      color: #967d89;
+    }
+
+    .letter-signature p {
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    .letter-signature h3 {
+      font-size: 23px;
+      color: var(--pink-dark);
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .letter-signature h4 {
+    margin-top: 15px;
+    }
+
+    .letter-footer {
+      border-top: 1px solid #f0dce5;
+      margin-top: 40px;
+      padding-top: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--lavender-dark);
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .ending-note {
+      margin-top: 25px;
+      color: var(--pink-dark);
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 600px) {
+      .container {
+        padding: 35px 18px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+
+      .gift-button {
+        margin-top: 55px;
+      }
+
+      .letter-card {
+        padding: 35px 24px;
+      }
+
+      .letter-card h2 {
+        font-size: 27px;
+      }
+
+      .letter-content p {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .letter-top {
+        font-size: 8px;
+        letter-spacing: 2px;
+        gap: 8px;
+      }
+
+      .letter-footer {
+        font-size: 13px;
+        gap: 7px;
+      }
+
+      .flower {
+        font-size: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-decor" aria-hidden="true">
+    <span class="flower flower-one">✿</span>
+    <span class="flower flower-two">✿</span>
+    <span class="flower flower-three">✿</span>
+    <span class="flower flower-four">✿</span>
+    <span class="sparkle sparkle-one">✧</span>
+    <span class="sparkle sparkle-two">✧</span>
+    <span class="sparkle sparkle-three">♡</span>
+  </div>
+
+  <main class="container">
+    <!-- Unwrap Gift Screen -->
+    <section class="gift-screen" id="giftScreen">
+      <div class="eyebrow"><span>✦</span> A SPECIAL DAY TO CELEBRATE <span>✦</span></div>
+      <h1>Happy 7th<br><span>Baptism Anniversary!</span></h1>
+      <p class="subtitle">Someone special deserves a little reminder today.</p>
+
+      <button class="gift-button" id="unwrapButton" aria-label="Unwrap your anniversary gift">
+        <div class="gift-box" id="giftBox">
+          <div class="gift-lid">
+            <div class="lid-ribbon"></div>
+            <div class="lid-bow">
+              <span class="bow-left"></span>
+              <span class="bow-right"></span>
+              <span class="bow-center"></span>
+            </div>
+          </div>
+          <div class="gift-body">
+            <div class="body-ribbon"></div>
+            <div class="gift-heart">♡</div>
+          </div>
+        </div>
+      </button>
+
+      <div class="tap-text"><span class="tap-icon">♡</span> Tap to unwrap <span class="tap-icon">♡</span></div>
+      <p class="little-note">A little surprise made just for you.</p>
+    </section>
+
+    <!-- Letter Screen -->
+    <section class="letter-screen hidden" id="letterScreen">
+      <div class="letter-decoration" aria-hidden="true">✿</div>
+      <article class="letter-card">
+        <div class="letter-top">
+          <span class="letter-heart">♡</span>
+          <p>A LITTLE LETTER FOR YOU</p>
+          <span class="letter-heart">♡</span>
+        </div>
+
+        <h2>Dear Best Friend,</h2>
+
+        <div class="letter-content">
+          <p>Happy 7th Baptism Anniversary!</p>
+          <p>Today, November 30, 2026, marks a beautiful reminder of one of the most meaningful decisions we've ever
+            made in our
+            life. Years ago, we were just strangers, not knowing that you were among those who made the same decision as
+            i did.</p>
+          <p>Even before we got to know each other and became one of my friend, I already know that you have been doing
+            your best and
+            faithfully fulfilling your responsibilities as one of Jehovah’s servants. I may not have been part of those
+            earlier
+            years of your journey, but I truly appreciate the person you have become and the dedication you have shown
+            in serving
+            Jehovah. And now, knowing you personally and became one of my friends makes me even happier to celebrate
+            this special
+            milestone with you.</p>
+
+          <p>As you celebrate your 7th baptism anniversary, this is actually the very first simple gift you'll be
+            receiving from me.
+            It may not be something grand, but I hope it carries a meaningful message and reminds you of how special
+            this day is.</p>
+          <p>Seeing you continue to grow spiritually, strengthen your faith, and remain dedicated to Jehovah is
+            certainly something
+            worth celebrating. Remember, you don't have to be perfect to keep moving forward. What matters is that you
+            continue
+            giving your best, trusting Jehovah, and allowing His Word and guidance to direct your steps.</p>
+          <p>Thank you for being not only a wonderful friend but also someone whose spiritual journey I genuinely
+            appreciate. I'm
+            happy that, from being strangers who once shared the same spiritual milestone, we eventually became friends.
+            Keep holding on to your faith. Keep growing spiritually. Keep drawing closer to Jehovah. And most
+            importantly,
+            never forget that Jehovah sees your efforts, values your loyalty, and deeply appreciates your
+            continued dedication to Him.</p>
+        </div>
+
+      <div class="letter-signature">
+        <h3><i>Your Best Friend</i>,</h3>
+        <h4>Arjay</h4>
+      </div>
+
+        <div class="letter-footer">
+          <span>✿</span>
+          <p>Proverbs 17:17.</p>
+          <span>✿</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const unwrapButton = document.getElementById("unwrapButton");
+    const giftBox = document.getElementById("giftBox");
+    const giftScreen = document.getElementById("giftScreen");
+    const letterScreen = document.getElementById("letterScreen");
+
+    let isUnwrapped = false;
+
+    unwrapButton.addEventListener("click", () => {
+      if (isUnwrapped) return;
+      isUnwrapped = true;
+      unwrapButton.disabled = true;
+      giftBox.classList.add("opening");
+
+      setTimeout(() => {
+        giftScreen.classList.add("disappear");
+      }, 350);
+
+      setTimeout(() => {
+        giftScreen.classList.add("hidden");
+        letterScreen.classList.remove("hidden");
+        letterScreen.setAttribute("tabindex", "-1");
+        letterScreen.focus();
+        letterScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 1100);
+    });
+  </script>
+</body>
+
+</html>
