@@ -27,6 +27,7 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       background:
         radial-gradient(circle at 15% 20%, #8ac3ea 0, transparent 30%),
@@ -114,12 +115,45 @@
       }
     }
 
+    /* Celebration Burst Particles */
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .burst-particle {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0;
+      animation: burstFloat 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFloat {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+
+      15% {
+        opacity: 0.95;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
+      }
+    }
+
     /* Main Container */
     .container {
       position: relative;
       z-index: 1;
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -184,6 +218,13 @@
       line-height: 1.7;
       color: #806b75;
       margin-bottom: 22px;
+    }
+
+    .lock-question span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .lock-form {
@@ -283,6 +324,11 @@
       -webkit-tap-highlight-color: transparent;
       touch-action: none;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fingerprint-pad:focus-visible {
+      outline: 2px dashed var(--lavender-dark);
+      outline-offset: 6px;
     }
 
     .fingerprint-pad.scanning {
@@ -639,12 +685,25 @@
       font-size: 10px;
       font-weight: bold;
       letter-spacing: 3px;
-      margin-bottom: 35px;
+      margin-bottom: 28px;
     }
 
     .letter-heart {
       font-size: 18px;
       color: var(--lavender-dark);
+    }
+
+    .recipient-pill {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f5effc;
+      border: 1px solid #e3d6f5;
+      color: #7d61a8;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.4px;
     }
 
     .letter-card h2 {
@@ -663,9 +722,36 @@
       text-align: left;
     }
 
+    .personal-callout {
+      margin: 26px 0;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, #fff6f9, #f7f2fd);
+      border-left: 3px solid var(--lavender-dark);
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .personal-callout-label {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9b7ec7;
+      margin-bottom: 6px;
+    }
+
+    .personal-callout p {
+      margin-bottom: 0;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #6f5a64;
+    }
+
     /* Photo Frame inside the Letter */
     .letter-photo-wrapper {
-      margin: 30px auto;
+      margin: 28px auto;
       padding: 12px;
       background: #fff;
       border: 1px solid #f2dce5;
@@ -697,11 +783,6 @@
       color: #967d89;
     }
 
-    .letter-signature p {
-      font-size: 16px;
-      font-style: italic;
-    }
-
     .letter-signature h3 {
       font-size: 23px;
       color: var(--pink-dark);
@@ -710,27 +791,88 @@
     }
 
     .letter-signature h4 {
-      margin-top: 15px;
+      margin-top: 10px;
+      font-size: 19px;
+      color: #795d6a;
     }
 
     .letter-footer {
       border-top: 1px solid #f0dce5;
-      margin-top: 40px;
+      margin-top: 36px;
       padding-top: 22px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      color: var(--lavender-dark);
-      font-style: italic;
-      font-size: 16px;
+      gap: 10px;
     }
 
-    .ending-note {
-      margin-top: 25px;
-      color: var(--pink-dark);
+    .verse-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ead8e4;
+      background: #fff9fc;
+      color: var(--lavender-dark);
+      font-family: Georgia, serif;
       font-style: italic;
-      font-size: 15px;
+      font-size: 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .verse-toggle:hover {
+      background: #f6effc;
+      transform: translateY(-1px);
+    }
+
+    .verse-box {
+      max-width: 520px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #fbf8fe;
+      border: 1px dashed #d9c7f0;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #795d6a;
+      animation: fadeIn 0.35s ease;
+    }
+
+    /* Action Bar below Card */
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .action-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 253, 249, 0.85);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--pink-dark);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(97, 157, 198, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #c9b6e8, #a992d0);
+      color: #fff;
+      border-color: transparent;
     }
 
     /* Mobile Responsiveness */
@@ -779,11 +921,6 @@
         gap: 8px;
       }
 
-      .letter-footer {
-        font-size: 13px;
-        gap: 7px;
-      }
-
       .flower {
         font-size: 24px;
       }
@@ -813,6 +950,8 @@
     <span class="sparkle sparkle-three">♡</span>
   </div>
 
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
   <main class="container">
     <!-- STEP 1: Enter Name Gate -->
     <section class="gate-card" id="nameScreen">
@@ -824,7 +963,7 @@
       <div class="lock-badge">✦ Step 1 of 3 ✦</div>
       <h2>Enter Your Name</h2>
       <label for="nameInput" class="lock-question">
-        Para kanino ang regalong ito? Ilagay ang pangalan mo para makapasok.
+        Ilagay ang pangalan mo para makapasok.
       </label>
 
       <form class="lock-form" id="nameForm">
@@ -835,7 +974,7 @@
       <p class="lock-error" id="nameError" role="alert" aria-live="polite"></p>
     </section>
 
-    <!-- STEP 2: 2019 Regional Convention Theme Question -->
+    <!-- STEP 2: Convention Theme Gate -->
     <section class="gate-card hidden" id="themeScreen">
       <div class="step-dots" aria-hidden="true">
         <span class="step-dot active"></span>
@@ -846,6 +985,7 @@
       <h2 id="themeGreeting">Convention Theme</h2>
       <label for="passcodeInput" class="lock-question">
         Ano ang tema ng 2019 Regional Convention?
+        <span>Pwedeng English, Tagalog at Iloko</span>
       </label>
 
       <form class="lock-form" id="lockForm">
@@ -893,7 +1033,7 @@
     <section class="gift-screen hidden" id="giftScreen">
       <div class="eyebrow"><span>✦</span> A SPECIAL DAY TO CELEBRATE <span>✦</span></div>
       <h1>Happy 7th<br><span>Baptism Anniversary!</span></h1>
-      <p class="subtitle">Someone special deserves a little reminder today.</p>
+      <p class="subtitle" id="giftSubtitle">Someone special deserves a little reminder today.</p>
 
       <button class="gift-button" id="unwrapButton" aria-label="Unwrap your anniversary gift">
         <div class="gift-box" id="giftBox">
@@ -919,47 +1059,52 @@
     <!-- Letter Screen -->
     <section class="letter-screen hidden" id="letterScreen">
       <div class="letter-decoration" aria-hidden="true">✿</div>
-      <article class="letter-card">
+      <article class="letter-card" id="letterCard">
         <div class="letter-top">
           <span class="letter-heart">♡</span>
           <p>A LITTLE LETTER FOR YOU</p>
           <span class="letter-heart">♡</span>
         </div>
 
-        <h2>Dear Best Friend,</h2>
+        <div class="recipient-pill" id="recipientPill">For You ♡</div>
+        <h2>Happy 7th Baptism Anniversary!</h2>
 
         <div class="letter-content">
-          <p>Happy 7th Baptism Anniversary!</p>
           <p>Today, November 30, 2026, marks a beautiful reminder of one of the most meaningful decisions we've ever
-            made in our
-            life. Years ago, we were just strangers, not knowing that you were among those who made the same decision as
-            i did.</p>
-          <p>Even before we got to know each other and became one of my friend, I already know that you have been doing
-            your best and
+            made in our life. Years ago, we were just strangers, not knowing that you were among those who made the same
+            decision as I did.</p>
+
+          <p>Even before we got to know each other and became friends, I know that you have been doing your best and
             faithfully fulfilling your responsibilities as one of Jehovah’s servants. I may not have been part of those
-            earlier
-            years of your journey, but I truly appreciate the person you have become and the dedication you have shown
-            in serving
-            Jehovah. And now, knowing you personally and became one of my friends makes me even happier to celebrate
-            this special
-            milestone with you.</p>
+            earlier years of your journey, but I truly appreciate the person you have become and the dedication you have
+            shown in serving Jehovah. And now, knowing you personally and having you as one of my friends makes me even
+            happier to celebrate this special milestone with you.</p>
 
           <p>As you celebrate your 7th baptism anniversary, this is actually the very first simple gift you'll be
-            receiving from me.
-            It may not be something grand, but I hope it carries a meaningful message and reminds you of how special
-            this day is.</p>
+            receiving from me. It may not be something grand, but I hope it carries a meaningful message and reminds you
+            of how special this day is.</p>
+
+          <div class="personal-callout" id="personalCallout">
+            <span class="personal-callout-label" id="personalCalloutLabel">✦ A Little Note For You ✦</span>
+            <p id="personalCalloutText"></p>
+          </div>
+
+          <!-- Optional Photo Memory Slot (auto-shown if photoSrc is set in RECIPIENT_PROFILES) -->
+          <figure class="letter-photo-wrapper hidden" id="photoWrapper">
+            <img id="letterPhoto" src="" alt="Anniversary keepsake photo">
+            <figcaption class="photo-caption" id="photoCaption"></figcaption>
+          </figure>
+
           <p>Seeing you continue to grow spiritually, strengthen your faith, and remain dedicated to Jehovah is
-            certainly something
-            worth celebrating. Remember, you don't have to be perfect to keep moving forward. What matters is that you
-            continue
-            giving your best, trusting Jehovah, and allowing His Word and guidance to direct your steps.</p>
+            certainly something worth celebrating. Remember, you don't have to be perfect to keep moving forward. What
+            matters is that you continue giving your best, trusting Jehovah, and allowing His Word and guidance to
+            direct your steps.</p>
+
           <p>Thank you for being not only a wonderful friend but also someone whose spiritual journey I genuinely
-            appreciate. I'm
-            happy that, from being strangers who once shared the same spiritual milestone, we eventually became friends.
-            Keep holding on to your faith. Keep growing spiritually. Keep drawing closer to Jehovah. And most
-            importantly,
-            never forget that Jehovah sees your efforts, values your loyalty, and deeply appreciates your
-            continued dedication to Him.</p>
+            appreciate. I'm happy that, from being strangers who once shared the same spiritual milestone, we eventually
+            became friends. Keep holding on to your faith. Keep growing spiritually. Keep drawing closer to Jehovah. And
+            most importantly, never forget that Jehovah sees your efforts, values your loyalty, and deeply appreciates
+            your continued dedication to Him.</p>
         </div>
 
         <div class="letter-signature">
@@ -968,26 +1113,51 @@
         </div>
 
         <div class="letter-footer">
-          <span>✿</span>
-          <p>Proverbs 17:17.</p>
-          <span>✿</span>
+          <button type="button" class="verse-toggle" id="verseToggle" aria-expanded="false" aria-controls="verseBox">
+            <span>✿</span>
+            <span>Proverbs 17:17</span>
+            <span>✿</span>
+          </button>
+          <div class="verse-box hidden" id="verseBox">
+            “A true friend shows love at all times, and is a brother who is born for times of distress.” — Proverbs
+            17:17
+          </div>
         </div>
       </article>
+
+      <div class="letter-actions">
+        <button type="button" class="action-btn primary" id="saveKeepsakeBtn">Save Keepsake Image</button>
+        <button type="button" class="action-btn" id="replayGiftBtn">Replay Gift</button>
+      </div>
     </section>
   </main>
 
   <script>
-    // Step 1: Allowed Names
-    const ALLOWED_NAMES = [
-      "Krystel Joanna",
-      "Karel Cyra"
-    ];
+    // Step 1: Allowed Names & Per-Person Customization
+    const RECIPIENT_PROFILES = {
+      "krystel joanna": {
+        displayName: "Krystel Joanna",
+        giftSubtitle: "Krystel Joanna, someone special deserves a little reminder today.",
+        calloutLabel: "✦ A Special Note for Krystel Joanna ✦",
+        calloutText: "Thank you for all your efforts and dedication in serving Jehovah. I know that balancing your school responsibilities while serving as a regular pioneer in our congregation isn't always easy. It takes a lot of time, energy, and commitment, but seeing you remain faithful and continue giving your best to Jehovah despite your busy schedule makes me genuinely happy and proud of you. I hope you always find the strength and joy to keep going. Never forget that Jehovah sees and deeply values all your efforts.",
+        photoSrc: "kc-kj.jpg",
+        photoCaption: "7 Years of Faith — Nov. 30, 2019 – 2026"
+      },
+      "karel cyra": {
+        displayName: "Karel Cyra",
+        giftSubtitle: "Karel Cyra, someone special deserves a little reminder today.",
+        calloutLabel: "✦ A Special Note for Karel Cyra ✦",
+        calloutText: "Thank you for all your efforts, sacrifices, and dedication in serving Jehovah. Despite all the struggles and challenges you've faced, including those difficult nights when tears may have fallen, you continue to hold on to your faith and remain committed to Him. There may be things that others don't see or struggles that you quietly carry, but Jehovah knows them all. I hope you never lose the joy of serving Him and always find the strength to keep going. Remember that Jehovah sees not only your efforts but also the quiet sacrifices you make and the things you do for Him, even when no one else notices. He truly values your faithfulness and dedication.",
+        photoSrc: "kc-kj.jpg",
+        photoCaption: "7 Years of Faith — Nov. 30, 2019 – 2026"
+      }
+    };
 
     // Step 2: Accepted 2019 Regional Convention Theme Answers
     const ACCEPTED_THEMES = [
       "ti ayat saan a pulos agpatingga",
-      "ti ayat saan a pulos agpatingga!",
-      "love never fails"
+      "love never fails",
+      "ang pag-ibig ay hindi kailanman nabibigo"
     ];
 
     const nameScreen = document.getElementById("nameScreen");
@@ -1010,9 +1180,23 @@
     const unwrapButton = document.getElementById("unwrapButton");
     const giftBox = document.getElementById("giftBox");
     const giftScreen = document.getElementById("giftScreen");
-    const letterScreen = document.getElementById("letterScreen");
+    const giftSubtitle = document.getElementById("giftSubtitle");
 
-    let visitorName = "";
+    const letterScreen = document.getElementById("letterScreen");
+    const recipientPill = document.getElementById("recipientPill");
+    const personalCalloutLabel = document.getElementById("personalCalloutLabel");
+    const personalCalloutText = document.getElementById("personalCalloutText");
+    const photoWrapper = document.getElementById("photoWrapper");
+    const letterPhoto = document.getElementById("letterPhoto");
+    const photoCaption = document.getElementById("photoCaption");
+
+    const verseToggle = document.getElementById("verseToggle");
+    const verseBox = document.getElementById("verseBox");
+    const saveKeepsakeBtn = document.getElementById("saveKeepsakeBtn");
+    const replayGiftBtn = document.getElementById("replayGiftBtn");
+    const burstLayer = document.getElementById("burstLayer");
+
+    let activeProfile = null;
     let scanTimer = null;
     let scanProgress = 0;
     let scanCompleted = false;
@@ -1029,19 +1213,33 @@
         .replace(/\s+/g, " ");
     }
 
+    function applyRecipientPersonalization(profile) {
+      giftSubtitle.textContent = profile.giftSubtitle;
+      recipientPill.textContent = `Especially for ${profile.displayName} ♡`;
+      personalCalloutLabel.textContent = profile.calloutLabel;
+      personalCalloutText.textContent = profile.calloutText;
+
+      if (profile.photoSrc) {
+        letterPhoto.src = profile.photoSrc;
+        photoCaption.textContent = profile.photoCaption || "";
+        photoWrapper.classList.remove("hidden");
+      } else {
+        photoWrapper.classList.add("hidden");
+      }
+    }
+
     // STEP 1 HANDLER: Validate Name
     nameForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
       const entered = normalizeText(nameInput.value);
-      const matchedName = ALLOWED_NAMES.find(
-        (name) => normalizeText(name) === entered
-      );
+      const matchedProfile = RECIPIENT_PROFILES[entered];
 
-      if (matchedName) {
-        visitorName = matchedName;
+      if (matchedProfile) {
+        activeProfile = matchedProfile;
+        applyRecipientPersonalization(activeProfile);
         nameError.textContent = "";
-        themeGreeting.textContent = `Kumusta, ${visitorName}!`;
+        themeGreeting.textContent = `Hello, ${activeProfile.displayName}!`;
         nameScreen.classList.add("hidden");
         themeScreen.classList.remove("hidden");
         passcodeInput.focus();
@@ -1066,9 +1264,10 @@
 
       if (isCorrect) {
         lockError.textContent = "";
-        fingerprintPrompt.textContent = `Pindutin nang matagal ang fingerprint para buksan ang regalo, ${visitorName}.`;
+        fingerprintPrompt.textContent = `Pindutin nang matagal ang fingerprint para buksan ang regalo, ${activeProfile.displayName}.`;
         themeScreen.classList.add("hidden");
         fingerprintScreen.classList.remove("hidden");
+        fingerprintPad.focus();
       } else {
         lockError.textContent = "Hindi pa tama ang tema—subukan ulit.";
         themeScreen.classList.remove("shake");
@@ -1088,9 +1287,8 @@
 
     function startFingerprintScan(event) {
       if (event) event.preventDefault();
-      if (scanCompleted) return;
+      if (scanCompleted || scanTimer) return;
 
-      clearInterval(scanTimer);
       const startTime = Date.now() - scanProgress * SCAN_DURATION_MS;
       fingerprintPad.classList.add("scanning");
       fingerprintStatus.textContent = "Scanning fingerprint... huwag bitawan";
@@ -1102,6 +1300,7 @@
 
         if (scanProgress >= 1) {
           clearInterval(scanTimer);
+          scanTimer = null;
           scanCompleted = true;
           fingerprintStatus.textContent = "Verified! Binubuksan ang regalo...";
 
@@ -1115,8 +1314,9 @@
     }
 
     function stopFingerprintScan() {
-      if (scanCompleted) return;
+      if (scanCompleted || !scanTimer) return;
       clearInterval(scanTimer);
+      scanTimer = null;
       scanProgress = 0;
       updateRing(0);
       fingerprintPad.classList.remove("scanning");
@@ -1125,9 +1325,49 @@
 
     fingerprintPad.addEventListener("mousedown", startFingerprintScan);
     fingerprintPad.addEventListener("touchstart", startFingerprintScan, { passive: false });
+    fingerprintPad.addEventListener("keydown", (event) => {
+      if (event.code === "Space" || event.code === "Enter") {
+        startFingerprintScan(event);
+      }
+    });
+    fingerprintPad.addEventListener("keyup", (event) => {
+      if (event.code === "Space" || event.code === "Enter") {
+        stopFingerprintScan();
+      }
+    });
     window.addEventListener("mouseup", stopFingerprintScan);
     window.addEventListener("touchend", stopFingerprintScan);
     window.addEventListener("touchcancel", stopFingerprintScan);
+    window.addEventListener("blur", stopFingerprintScan);
+
+    // Celebratory Particle Burst
+    function triggerCelebrationBurst() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const symbols = ["✿", "✧", "♡", "❀"];
+      const colors = ["#a992d0", "#bd839d", "#619DC6", "#c9b6e8"];
+      const count = 26;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-particle";
+        el.textContent = symbols[i % symbols.length];
+        el.style.color = colors[i % colors.length];
+        el.style.left = `${45 + (Math.random() - 0.5) * 20}%`;
+        el.style.top = `${45 + (Math.random() - 0.5) * 15}%`;
+        el.style.fontSize = `${16 + Math.random() * 14}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 120 + Math.random() * 220;
+        el.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * distance - 40}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 260}deg`);
+        el.style.animationDelay = `${Math.random() * 0.25}s`;
+
+        burstLayer.appendChild(el);
+        setTimeout(() => el.remove(), 3100);
+      }
+    }
 
     // UNWRAP GIFT BOX
     unwrapButton.addEventListener("click", () => {
@@ -1135,6 +1375,7 @@
       isUnwrapped = true;
       unwrapButton.disabled = true;
       giftBox.classList.add("opening");
+      triggerCelebrationBurst();
 
       setTimeout(() => {
         giftScreen.classList.add("disappear");
@@ -1147,6 +1388,128 @@
         letterScreen.focus();
         letterScreen.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 1100);
+    });
+
+    // REPLAY GIFT ANIMATION
+    replayGiftBtn.addEventListener("click", () => {
+      isUnwrapped = false;
+      unwrapButton.disabled = false;
+      giftBox.classList.remove("opening");
+      giftScreen.classList.remove("disappear", "hidden");
+      letterScreen.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // PROVERBS 17:17 VERSE TOGGLE
+    verseToggle.addEventListener("click", () => {
+      const isHidden = verseBox.classList.toggle("hidden");
+      verseToggle.setAttribute("aria-expanded", String(!isHidden));
+    });
+
+    // SAVE KEEPSAKE IMAGE (PNG via Canvas)
+    saveKeepsakeBtn.addEventListener("click", () => {
+      const recipientName = activeProfile ? activeProfile.displayName : "Friend";
+      const noteText = activeProfile
+        ? activeProfile.calloutText
+        : "Seven years of walking faithfully with Jehovah is worth celebrating.";
+
+      const canvas = document.createElement("canvas");
+      const width = 900;
+      const height = 1120;
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, "#a3d6f8");
+      bgGrad.addColorStop(1, "#c9b6e8");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Cream Card
+      const pad = 60;
+      ctx.fillStyle = "#fffdf9";
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, width - pad * 2, height - pad * 2, 24);
+      ctx.fill();
+      ctx.strokeStyle = "#f2dce5";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Header text
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#a992d0";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.fillText("✦  NOVEMBER 30, 2019 – NOVEMBER 30, 2026  ✦", width / 2, 145);
+
+      ctx.fillStyle = "#bd839d";
+      ctx.font = "44px Georgia, serif";
+      ctx.fillText("Happy 7th Baptism Anniversary!", width / 2, 220);
+
+      ctx.fillStyle = "#7d61a8";
+      ctx.font = "italic 26px Georgia, serif";
+      ctx.fillText(`For ${recipientName} ♡`, width / 2, 275);
+
+      // Divider
+      ctx.strokeStyle = "#f0dce5";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(220, 315);
+      ctx.lineTo(width - 220, 315);
+      ctx.stroke();
+
+      // Word-wrap helper
+      function drawWrappedText(text, x, startY, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        let y = startY;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + " ";
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, y);
+            line = words[n] + " ";
+            y += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), x, y);
+        return y;
+      }
+
+      ctx.fillStyle = "#795d6a";
+      ctx.font = "22px Arial, sans-serif";
+      let nextY = drawWrappedText(noteText, width / 2, 390, 640, 38);
+
+      nextY += 65;
+      ctx.fillStyle = "#806b75";
+      ctx.font = "italic 21px Georgia, serif";
+      nextY = drawWrappedText(
+        "“A true friend shows love at all times, and is a brother who is born for times of distress.” — Proverbs 17:17",
+        width / 2,
+        nextY,
+        620,
+        34
+      );
+
+      // Signature
+      ctx.fillStyle = "#3a2d32";
+      ctx.font = "italic 28px Georgia, serif";
+      ctx.fillText("Your Best Friend,", width / 2, 860);
+      ctx.font = "bold 26px Georgia, serif";
+      ctx.fillText("Arjay", width / 2, 905);
+
+      ctx.fillStyle = "#a992d0";
+      ctx.font = "22px Georgia, serif";
+      ctx.fillText("✿  7 Years of Faith ✿", width / 2, 990);
+
+      // Trigger download
+      const link = document.createElement("a");
+      const safeName = recipientName.toLowerCase().replace(/\s+/g, "-");
+      link.download = `7th-baptism-anniversary-${safeName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
     });
   </script>
 </body>
