@@ -1,24 +1,24 @@
-    // Step 1: Allowed Names & Per-Person Customization
-    const RECIPIENT_PROFILES = {
-        "krystel joanna": {
-        displayName: "Krystel Joanna",
+const RECIPIENT_PROFILES = {
+  "krystel joanna": {
+    password: "Perpol",
+    displayName: "Krystel Joanna",
     giftSubtitle: "Krystel Joanna, someone special deserves a little reminder today.",
     calloutLabel: "✦ A Special Note for Krystel Joanna ✦",
-    calloutText: "Thank you for all your efforts and dedication in serving Jehovah. I know that balancing your school responsibilities while serving as a regular pioneer in our congregation isn't always easy. It takes a lot of time, energy, and commitment, but seeing you remain faithful and continue giving your best to Jehovah despite your busy schedule makes me genuinely happy and proud of you. I hope you always find the strength and joy to keep going. Never forget that Jehovah sees and deeply values all your efforts.",
+    calloutText: "Thank you for all your efforts and dedication in serving Jehovah. I know that balancing your school responsibilities while serving as a regular pioneer in our congregation isn't always easy. It takes a lot of time, energy, and commitment, but seeing you remain faithful and continue giving your best to Jehovah despite your busy schedule is truly appreciated! I hope you always find the strength and joy to keep going. Never forget that Jehovah sees and deeply values all your efforts.",
     photoSrc: "kc-kj.jpg",
     photoCaption: "7 Years of Faith — Nov. 30, 2019 – 2026"
-      },
-    "karel cyra": {
-        displayName: "Karel Cyra",
+  },
+  "karel cyra": {
+    password: "Verdeh",
+    displayName: "Karel Cyra",
     giftSubtitle: "Karel Cyra, someone special deserves a little reminder today.",
     calloutLabel: "✦ A Special Note for Karel Cyra ✦",
     calloutText: "Thank you for all your efforts, sacrifices, and dedication to Jehovah. I know it may not always be easy, especially with all the challenges and struggles you face, but despite everything, you continue to remain faithful and committed to Him. I hope you always find joy in serving Jehovah, even during difficult times. Remember that He sees every effort you make, even those little things that others may not notice. Jehovah sees and appreciates everything you do for Him.",
     photoSrc: "kc-kj.jpg",
     photoCaption: "7 Years of Faith — Nov. 30, 2019 – 2026"
-      }
-    };
+  }
+};
 
-    // Step 2: Accepted 2019 Regional Convention Theme Answers
     const ACCEPTED_THEMES = [
     "ti ayat saan a pulos agpatingga",
     "love never fails",
@@ -28,6 +28,7 @@
     const nameScreen = document.getElementById("nameScreen");
     const nameForm = document.getElementById("nameForm");
     const nameInput = document.getElementById("nameInput");
+    const passwordInput = document.getElementById("passwordInput");
     const nameError = document.getElementById("nameError");
 
     const themeScreen = document.getElementById("themeScreen");
@@ -89,32 +90,32 @@
       }
     }
 
-    // STEP 1 HANDLER: Validate Name
-    nameForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+nameForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-    const entered = normalizeText(nameInput.value);
-    const matchedProfile = RECIPIENT_PROFILES[entered];
+  const enteredName = normalizeText(nameInput.value);
+  const enteredPassword = passwordInput.value.trim();
+  const matchedProfile = RECIPIENT_PROFILES[enteredName];
 
-    if (matchedProfile) {
-        activeProfile = matchedProfile;
+  if (matchedProfile && enteredPassword === matchedProfile.password) {
+    activeProfile = matchedProfile;
     applyRecipientPersonalization(activeProfile);
     nameError.textContent = "";
-    themeGreeting.textContent = `Hello, ${activeProfile.displayName}!`;
+    passwordInput.value = "";
+    if (themeGreeting) themeGreeting.textContent = `Hello, ${activeProfile.displayName}!`;
     nameScreen.classList.add("hidden");
     themeScreen.classList.remove("hidden");
     passcodeInput.focus();
-      } else {
-        nameError.textContent = "Wala sa listahan ang pangalang iyan—subukan ulit.";
+  } else {
+    nameError.textContent = "Hindi tugma ang pangalan o password—subukan ulit.";
     nameScreen.classList.remove("shake");
     void nameScreen.offsetWidth;
     nameScreen.classList.add("shake");
-    nameInput.focus();
-    nameInput.select();
-      }
-    });
+    passwordInput.value = "";
+    passwordInput.focus();
+  }
+});
 
-    // STEP 2 HANDLER: Validate 2019 Convention Theme
     lockForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -139,7 +140,6 @@
       }
     });
 
-    // STEP 3 HANDLER: Hold Fingerprint to Unlock Gift
     function updateRing(progress) {
       const clamped = Math.min(1, Math.max(0, progress));
     const offset = RING_CIRCUMFERENCE * (1 - clamped);
@@ -230,7 +230,6 @@
       }
     }
 
-    // UNWRAP GIFT BOX
     unwrapButton.addEventListener("click", () => {
       if (isUnwrapped) return;
     isUnwrapped = true;
@@ -251,7 +250,6 @@
       }, 1100);
     });
 
-    // REPLAY GIFT ANIMATION
     replayGiftBtn.addEventListener("click", () => {
         isUnwrapped = false;
     unwrapButton.disabled = false;
@@ -261,14 +259,12 @@
     window.scrollTo({top: 0, behavior: "smooth" });
     });
 
-    // PROVERBS 17:17 VERSE TOGGLE
     verseToggle.addEventListener("click", () => {
       const isHidden = verseBox.classList.toggle("hidden");
     verseToggle.setAttribute("aria-expanded", String(!isHidden));
     });
 
-// SAVE KEEPSAKE IMAGE (PNG via Canvas)
-saveKeepsakeBtn.addEventListener("click", () => {
+    saveKeepsakeBtn.addEventListener("click", () => {
     const isDark = document.body.classList.contains("dark-mode");
     const recipientName = activeProfile ? activeProfile.displayName : "Friend";
     const noteText = activeProfile
@@ -282,7 +278,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
     canvas.height = height;
     const ctx = canvas.getContext("2d");
 
-    // Background gradient
     const bgGrad = ctx.createLinearGradient(0, 0, width, height);
     if (isDark) {
         bgGrad.addColorStop(0, "#12182b");
@@ -294,7 +289,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Card
     const pad = 60;
     ctx.fillStyle = isDark ? "#1b1726" : "#fffdf9";
     ctx.beginPath();
@@ -304,7 +298,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Header text
     ctx.textAlign = "center";
     ctx.fillStyle = isDark ? "#cbb4f7" : "#a992d0";
     ctx.font = "bold 18px Arial, sans-serif";
@@ -318,7 +311,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
     ctx.font = "italic 26px Georgia, serif";
     ctx.fillText(`For ${recipientName} ♡`, width / 2, 275);
 
-    // Divider
     ctx.strokeStyle = isDark ? "rgba(185, 158, 240, 0.22)" : "#f0dce5";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -326,7 +318,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
     ctx.lineTo(width - 220, 315);
     ctx.stroke();
 
-    // Word-wrap helper
     function drawWrappedText(text, x, startY, maxWidth, lineHeight) {
         const words = text.split(" ");
         let line = "";
@@ -360,7 +351,6 @@ saveKeepsakeBtn.addEventListener("click", () => {
         34
     );
 
-    // Signature
     ctx.fillStyle = isDark ? "#f5e6ef" : "#3a2d32";
     ctx.font = "italic 28px Georgia, serif";
     ctx.fillText("Your Best Friend,", width / 2, 860);
@@ -379,11 +369,10 @@ saveKeepsakeBtn.addEventListener("click", () => {
     link.click();
 });
 
-// Dark Mode Toggle
-const themeToggleBtn = document.getElementById("themeToggleBtn");
-const themeIcon = document.getElementById("themeIcon");
-const themeLabel = document.getElementById("themeLabel");
-const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 function setDarkMode(enabled) {
     document.body.classList.toggle("dark-mode", enabled);
