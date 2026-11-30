@@ -44,13 +44,14 @@
 
       <form class="lock-form" id="nameForm">
         <input type="text" id="nameInput" class="lock-input" placeholder="Enter Name..." autocomplete="off" required>
+        <input type="password" id="passwordInput" class="lock-input" placeholder="Enter Password..." autocomplete="off"
+          required>
         <button type="submit" class="lock-button">Continue</button>
       </form>
 
       <p class="lock-error" id="nameError" role="alert" aria-live="polite"></p>
     </section>
 
-    <!-- STEP 2: Convention Theme Gate -->
     <section class="gate-card hidden" id="themeScreen">
       <div class="step-dots" aria-hidden="true">
         <span class="step-dot active"></span>
@@ -73,7 +74,6 @@
       <p class="lock-error" id="lockError" role="alert" aria-live="polite"></p>
     </section>
 
-    <!-- STEP 3: Fingerprint Scanner -->
     <section class="gate-card hidden" id="fingerprintScreen">
       <div class="step-dots" aria-hidden="true">
         <span class="step-dot active"></span>
@@ -105,7 +105,6 @@
       </div>
     </section>
 
-    <!-- Unwrap Gift Screen -->
     <section class="gift-screen hidden" id="giftScreen">
       <div class="eyebrow"><span>✦</span> A SPECIAL DAY TO CELEBRATE <span>✦</span></div>
       <h1>Happy 7th<br><span>Baptism Anniversary!</span></h1>
@@ -132,7 +131,6 @@
       <p class="little-note">A little surprise made just for you.</p>
     </section>
 
-    <!-- Letter Screen -->
     <section class="letter-screen hidden" id="letterScreen">
       <div class="letter-decoration" aria-hidden="true">✿</div>
       <article class="letter-card" id="letterCard">
